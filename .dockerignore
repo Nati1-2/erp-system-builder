@@ -1,0 +1,6 @@
+.git
+.gitignore
+node_modules
+telegram-bot/node_modules
+telegram-bot/.env
+npm-debug.log
