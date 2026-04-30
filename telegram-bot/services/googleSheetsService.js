@@ -9,6 +9,12 @@ class GoogleSheetsService {
   async init() {
     if (this.sheetsApi) return this.sheetsApi;
 
+    if (!config.hasGoogleConfig) {
+      throw new Error(
+        "Google Sheets config is missing. Set GOOGLE_SPREADSHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, and GOOGLE_PRIVATE_KEY."
+      );
+    }
+
     const auth = new google.auth.GoogleAuth({
       credentials: {
         client_email: config.googleClientEmail,
